@@ -1,0 +1,33 @@
+stages:
+  - test
+  - build
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+test:
+  stage: test
+  image: python:3.10
+  script:
+    - pip install -r requirements.txt
+    - pytest --junitxml=report.xml
+  artifacts:
+    paths:
+      - report.xml
+
+build_and_push:
+  stage: build
+  image: docker:24.0
+  variables:
+    DOCKER_REGISTRY: "nexus.local:5000"
+    DOCKER_IMAGE: "$DOCKER_REGISTRY/python-lab"
+  script:
+    - docker info
+    - echo "$NEXUS_PASSWORD" | docker login "$DOCKER_REGISTRY" -u "$NEXUS_USER" --password-stdin
+    - docker build -t "$DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA"
+  needs:
+    - test
+  only:
+    - main
+    - master
