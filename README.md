@@ -2,11 +2,11 @@
 
 ## Задача 1
 
-С помощью docker compose были подняты gitlab и nexus. позже был добавлен gitlab runner
-
 [docker-compose.yaml](assets/docker-compose.yaml)
 
 В `/etc/hosts` добавлены доменные имена `gitlab.local` и `nexus.local`
+
+С помощью docker compose были подняты gitlab и nexus, а позже был добавлен gitlab runner
 
 ![GitLab](assets/1-1.png)
 
@@ -38,9 +38,10 @@
 - Адрес `nexus.local:5000` добавлен в `insecure-registries`
 - На гитлабе созданы переменные `NEXUS_USER` и `NEXUS_PASSWORD`
 
-Добавлен job `build_and_push` для сборки и отправки докер-образа в файл [.gitlab-ci.yml](assets/.gitlab-ci.yml)
+В файл [.gitlab-ci.yml](assets/.gitlab-ci.yml) добавлен job `build_and_push` для сборки и отправки докер-образа
 
 [Dockerfile](assets/Dockerfile)
+
 [.gitlab-ci.yml](assets/.gitlab-ci.yml)
 
 Пайплайн успешно выполнен за 43 секунды:
